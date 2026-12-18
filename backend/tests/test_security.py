@@ -11,6 +11,12 @@ import pytest
 
 from app.config import settings
 
+
+def test_environment_isolation():
+    assert settings.jwt_secret == "test-only-secret-not-for-production-use"
+    assert settings.db_name == "home_control_test"
+    assert settings.mqtt_host == "localhost"
+
 @pytest.mark.parametrize("user_id", ["0", "-1", "abc", "1.5", ""])
 def test_invalid_user_id(user_id):
     token = create_access_token(user_id)
