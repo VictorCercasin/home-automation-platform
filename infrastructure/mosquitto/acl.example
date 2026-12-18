@@ -1,0 +1,9 @@
+user esp_controller
+topic read home/controller/commands
+topic write home/controller/responses
+topic write home/controller/status
+
+user home_backend
+topic write home/controller/commands
+topic read home/controller/responses
+topic read home/controller/status
